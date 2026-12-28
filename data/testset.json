@@ -1,0 +1,66 @@
+{
+  "APP-001": {
+    "scenario": "Clean application",
+    "expected": "Auto-approve"
+  },
+  "APP-002": {
+    "scenario": "Clean application (Dubai)",
+    "expected": "Auto-approve"
+  },
+  "APP-003": {
+    "scenario": "Clean application (Sharjah)",
+    "expected": "Auto-approve"
+  },
+  "APP-004": {
+    "scenario": "Trade licence expired",
+    "expected": "Request correction"
+  },
+  "APP-005": {
+    "scenario": "Different company on the office lease",
+    "expected": "Request correction"
+  },
+  "APP-006": {
+    "scenario": "Office lease missing",
+    "expected": "Request missing documents"
+  },
+  "APP-007": {
+    "scenario": "Content declaration missing",
+    "expected": "Request missing documents"
+  },
+  "APP-008": {
+    "scenario": "Licence expiry date misread by OCR",
+    "expected": "Human review"
+  },
+  "APP-009": {
+    "scenario": "Office lease ends too soon",
+    "expected": "Request correction"
+  },
+  "APP-010": {
+    "scenario": "No media activity on the licence",
+    "expected": "Request correction"
+  },
+  "APP-011": {
+    "scenario": "Declaration not signed",
+    "expected": "Request correction"
+  },
+  "APP-012": {
+    "scenario": "Manager name written differently",
+    "expected": "Human review"
+  },
+  "APP-013": {
+    "scenario": "Near-match company name on the declaration",
+    "expected": "Human review"
+  },
+  "APP-014": {
+    "scenario": "Licence number mistyped on the form",
+    "expected": "Request correction"
+  },
+  "APP-015": {
+    "scenario": "Clean application (Abu Dhabi)",
+    "expected": "Auto-approve"
+  },
+  "APP-016": {
+    "scenario": "Licence number misread by OCR",
+    "expected": "Human review"
+  }
+}
