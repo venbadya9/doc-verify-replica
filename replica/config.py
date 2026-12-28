@@ -38,8 +38,17 @@ def mode() -> str:
 
 
 def ensure_samples() -> None:
-    """Generate the fictional sample applications if they are not on disk yet (e.g. a fresh clone or cloud deploy)."""
-    if APPS.exists() and any(APPS.iterdir()):
+    """Generate the fictional sample applications if they are not on disk yet (e.g. a fresh clone or cloud deploy).
+
+    Several sessions can start at once on a fresh deploy, so generation runs under a file lock and the
+    generator writes to a temporary folder that is renamed into place only when complete.
+    """
+    if (APPS / ".complete").exists():
         return
+    import fcntl
     import runpy
-    runpy.run_path(str(ROOT / "scripts" / "generate_samples.py"), run_name="__main__")
+    DATA.mkdir(exist_ok=True)
+    with open(DATA / ".samples.lock", "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if not (APPS / ".complete").exists():
+            runpy.run_path(str(ROOT / "scripts" / "generate_samples.py"), run_name="__main__")
