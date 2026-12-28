@@ -1,6 +1,8 @@
 # AI document verification with human-in-the-loop (replica)
 
-[![CI](https://github.com/venbadya9/doc-verify-replica/actions/workflows/ci.yml/badge.svg)](https://github.com/venbadya9/doc-verify-replica/actions/workflows/ci.yml)
+[![CI](https://github.com/venbadya9/doc-verify-replica/actions/workflows/ci.yml/badge.svg)](https://github.com/venbadya9/doc-verify-replica/actions/workflows/ci.yml) [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://doc-verify-replica.streamlit.app)
+
+**Live demo:** https://doc-verify-replica.streamlit.app (demo mode, fictional data; the app may take ~30 seconds to wake up)
 
 A working replica of an agentic document-verification workflow for a government licensing service.
 It reads an applicant's documents, checks them against service rules, scores its own confidence,
