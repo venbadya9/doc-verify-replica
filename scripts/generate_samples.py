@@ -115,14 +115,19 @@ def build(app_dir: Path, s: dict):
 
 
 def main():
-    if APPS.exists():
-        shutil.rmtree(APPS)
+    tmp = APPS.with_name("applications.tmp")
+    if tmp.exists():
+        shutil.rmtree(tmp)
     labels = {}
     for app_id, scenario, expected, changes in SCENARIOS:
         s = deepcopy(BASE)
         s.update(changes)
-        build(APPS / app_id, s)
+        build(tmp / app_id, s)
         labels[app_id] = {"scenario": scenario, "expected": expected}
+    (tmp / ".complete").write_text("ok\n")
+    if APPS.exists():
+        shutil.rmtree(APPS)
+    tmp.rename(APPS)  # swap in only when every file is written
     (ROOT / "data" / "testset.json").write_text(json.dumps(labels, indent=2))
     print(f"Generated {len(SCENARIOS)} applications in {APPS}")
 
